@@ -71,9 +71,6 @@
     .role { margin: .3rem 0 .65rem; color: var(--accent); font-size: .92rem; font-weight: 650; }
     .project ul { margin: 0 0 .85rem; padding-left: 1.15rem; }
     .project li + li { margin-top: .3rem; }
-    .project figure { margin: 1rem 0 0; }
-    .project figure img { display: block; max-width: 100%; height: auto; }
-    .project figcaption { margin-top: .3rem; color: var(--muted); font-size: .9rem; }
     .award { margin: 0; padding: .45rem .85rem; border-left: 3px solid var(--accent); background: var(--tint); font-size: .91rem; }
     .award strong { margin-right: .45em; color: var(--heading); }
     .education-head { margin-bottom: .25rem; }
@@ -133,10 +130,6 @@
           <li>用滚筒每圈的光电上升沿定位行起点，采完票面点后补采同圈 500 个背景点。状态机控制 Y 轴逐行移动，待运动稳定后接收下一次触发，支持手动结束、心跳超时和采集异常停机。</li>
           <li>在 Qt 上位机按扫描编号和行内索引拼接磁图，逐行扣除背景并保留信号极性。分别保存原始 ADC 码、换算电压和校正结果，标记缺失样点与未完成扫描，支持实时波形和 CSV、JSON、PNG 导出。</li>
         </ul>
-        <figure>
-          <img src="banknote-magnetic-image.jpg" alt="逐行扫描并扣除背景后得到的钞票剩磁分布" width="640" height="221" loading="lazy">
-          <figcaption>钞票剩磁灰度图</figcaption>
-        </figure>
       </article>
 
       <article class="project">
