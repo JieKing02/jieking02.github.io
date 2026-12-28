@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="王杰的个人主页，展示嵌入式系统、FPGA 图像处理和机器人控制方向的本科项目。">
+  <meta name="description" content="王杰，华中科技大学电子信息工程硕士生。主页展示嵌入式 Linux 影像驱动、磁信号采集与端侧视觉部署项目。">
   <title>王杰 · 个人主页</title>
   <style>
     :root {
@@ -71,10 +71,14 @@
     .role { margin: .3rem 0 .65rem; color: var(--accent); font-size: .92rem; font-weight: 650; }
     .project ul { margin: 0 0 .85rem; padding-left: 1.15rem; }
     .project li + li { margin-top: .3rem; }
+    .project figure { margin: 1rem 0 0; }
+    .project figure img { display: block; max-width: 100%; height: auto; }
+    .project figcaption { margin-top: .3rem; color: var(--muted); font-size: .9rem; }
     .award { margin: 0; padding: .45rem .85rem; border-left: 3px solid var(--accent); background: var(--tint); font-size: .91rem; }
     .award strong { margin-right: .45em; color: var(--heading); }
     .education-head { margin-bottom: .25rem; }
     .details { margin-bottom: .45rem; }
+    .details + .education-head { margin-top: .85rem; }
 
     .records { margin: 0; }
     .records div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: .4rem 1rem; padding: .35rem 0; }
@@ -91,17 +95,77 @@
 <body>
   <header class="page intro">
     <h1>王杰 <span lang="en">Wang Jie</span></h1>
-    <p class="focus">嵌入式系统 · FPGA 图像处理 · 机器人控制</p>
-    <p class="summary">本科就读于武汉理工大学电子信息工程专业。我做过机器人运动控制、自动检测设备和 FPGA 视觉系统，项目工作涉及软件、控制电路与机械结构。</p>
+    <p class="focus">嵌入式 Linux 影像驱动 · 图像采集与端侧部署</p>
+    <p class="summary">我在华中科技大学攻读电子信息工程硕士，做过 Rockchip 双摄驱动与应用开发、STM32 磁信号采集，以及 RK3588 虹膜识别端侧部署。</p>
     <nav aria-label="首页目录">
-      <a href="#undergraduate-projects">本科项目</a>
+      <a href="#recent-projects">近期项目</a>
       <a href="#education">教育经历</a>
+      <a href="#undergraduate-projects">本科项目</a>
       <a href="#awards">其他荣誉</a>
       <a href="#skills">技术栈</a>
     </nav>
   </header>
 
   <main class="page">
+    <section id="recent-projects" aria-labelledby="recent-projects-heading">
+      <h2 id="recent-projects-heading">近期项目</h2>
+
+      <article class="project">
+        <div class="project-head">
+          <h3>D31C 手持证件查验终端</h3>
+        </div>
+        <p class="role">驱动与应用开发</p>
+        <ul>
+          <li>在 RV1126B / Linux 6.1 上适配 IMX378 广角和 IMX335 微距传感器，配置供电、时钟与 MIPI CSI-2 端点。联调 I²C 和 V4L2 子设备，将两路画面分别经 DPHY0 / DPHY3 和 CIF 接入 ISP 虚拟通道 0 / 1。</li>
+          <li>实现广角预览点选对焦和对焦框。按 VPSS 裁剪范围将 LVGL 触点映射为 RKAIQ AF 窗口，联动 DW9714 VCM 调焦，退出预览时恢复全幅对焦窗口。</li>
+          <li>切换摄像头时释放原通道的录像、拍照和预览资源，再为目标通道重建预览、恢复裁剪和微距 IQ 参数。初始化失败时清理新通道，清理成功后尝试恢复原通道。</li>
+          <li>在微距泛白光预览时，用 RKADK 预览亮度网格判断画面动静，并在后台切换 ISP IQ 参数。旧版 IQ 缺少静止场景时沿用动态参数。</li>
+        </ul>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <h3>钞票剩磁采集与成像</h3>
+        </div>
+        <p class="role">STM32 采集固件与 Qt 成像</p>
+        <ul>
+          <li>参与 STM32H743 采集与成像开发。由 DRDY 中断触发 SPI2 DMA 读取 ADS131M02，解析有符号 24 位样点、校验 ADC 帧 CRC，经环形缓冲和 USB CDC 批量传输。</li>
+          <li>用滚筒每圈的光电上升沿定位行起点，采完票面点后补采同圈 500 个背景点。状态机控制 Y 轴逐行移动，待运动稳定后接收下一次触发，支持手动结束、心跳超时和采集异常停机。</li>
+          <li>在 Qt 上位机按扫描编号和行内索引拼接磁图，逐行扣除背景并保留信号极性。分别保存原始 ADC 码、换算电压和校正结果，标记缺失样点与未完成扫描，支持实时波形和 CSV、JSON、PNG 导出。</li>
+        </ul>
+        <figure>
+          <img src="banknote-magnetic-image.jpg" alt="逐行扫描并扣除背景后得到的钞票剩磁分布" width="640" height="221" loading="lazy">
+          <figcaption>钞票剩磁灰度图</figcaption>
+        </figure>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <h3>RK3588 虹膜识别端侧部署</h3>
+        </div>
+        <p class="role">端侧推理与匹配</p>
+        <ul>
+          <li>在 RK3588 / Ubuntu 上用单核 NPU 运行 Open-IRIS INT8 分割模型（512 × 384）。通过内存传递掩膜，将分割边界映射回原图，在 Qt/C++ 客户端完成虹膜归一化、LHN6 Gabor 特征编码、图库匹配和判决。</li>
+          <li>在两轮固定 1,000 张静态眼图的测试中，从输入到识别结果平均耗时 377.6 毫秒/张。每轮正确识别 792/800 张已注册样本，误接受 3/200 张未注册样本。</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="education" aria-labelledby="education-heading">
+      <h2 id="education-heading">教育经历</h2>
+      <div class="education-head">
+        <h3>华中科技大学</h3>
+        <span class="period"><time datetime="2025-09">2025.09</time> 至今</span>
+      </div>
+      <p class="details">电子信息工程 · 硕士</p>
+      <div class="education-head">
+        <h3>武汉理工大学</h3>
+        <span class="period"><time datetime="2021-09">2021.09</time> – <time datetime="2025-06">2025.06</time></span>
+      </div>
+      <p class="details">电子信息工程 · 本科</p>
+      <p class="details">相关课程包括 C 语言程序设计、电路原理、单片机及嵌入式系统、数字电子技术。</p>
+    </section>
+
     <section id="undergraduate-projects" aria-labelledby="projects-heading">
       <h2 id="projects-heading">本科项目</h2>
 
@@ -148,16 +212,6 @@
       </article>
     </section>
 
-    <section id="education" aria-labelledby="education-heading">
-      <h2 id="education-heading">教育经历</h2>
-      <div class="education-head">
-        <h3>武汉理工大学</h3>
-        <span class="period"><time datetime="2021-09">2021.09</time> – <time datetime="2025-06">2025.06</time></span>
-      </div>
-      <p class="details">电子信息工程 · 本科</p>
-      <p class="details">相关课程包括 C 语言程序设计、电路原理、单片机及嵌入式系统、数字电子技术。</p>
-    </section>
-
     <section id="awards" aria-labelledby="awards-heading">
       <h2 id="awards-heading">其他荣誉</h2>
       <dl class="records">
@@ -170,7 +224,9 @@
     <section id="skills" aria-labelledby="skills-heading">
       <h2 id="skills-heading">技术栈</h2>
       <dl class="records">
-        <div><dt>编程语言</dt><dd>C、Verilog、Python</dd></div>
+        <div><dt>影像驱动与联调</dt><dd>Rockchip BSP、Linux 设备树、I²C、V4L2 subdev、MIPI CSI-2、ISP / RKAIQ</dd></div>
+        <div><dt>嵌入式开发</dt><dd>ARM 交叉编译、Make / CMake、RKADK、LVGL / Qt、STM32 HAL、SPI / DMA、USB CDC</dd></div>
+        <div><dt>编程语言</dt><dd>C / C++、Verilog、Python</dd></div>
         <div><dt>开发平台</dt><dd>FPGA、STM32、OpenMV、K210</dd></div>
         <div><dt>开发工具</dt><dd>Vivado、Keil、嘉立创 EDA、Multisim、SolidWorks</dd></div>
       </dl>
