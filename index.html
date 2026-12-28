@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="王杰，华中科技大学电子信息工程硕士生。主页展示嵌入式 Linux 影像驱动、磁信号采集与端侧视觉部署项目。">
+  <meta name="description" content="王杰，华中科技大学电子信息工程硕士生。主页展示 MCU 固件、嵌入式 Linux 驱动与应用开发项目。">
   <title>王杰 · 个人主页</title>
   <style>
     :root {
@@ -43,7 +43,7 @@
       font-weight: 400;
     }
     .focus { margin-bottom: .65rem; color: var(--accent); font-weight: 650; }
-    .summary { max-width: 40rem; margin-bottom: 1.4rem; }
+    .education { margin: 0 0 1.4rem; padding: 0; list-style: none; font-size: .95rem; }
     nav { display: flex; flex-wrap: wrap; gap: .4rem 1.45rem; }
     nav a { color: var(--accent); font-size: .925rem; text-underline-offset: .2em; }
     nav a:hover { text-decoration-thickness: 2px; }
@@ -59,23 +59,20 @@
 
     .project { padding: 1.15rem 0 1.3rem; }
     .project + .project { border-top: 1px solid var(--line); }
-    .project-head, .education-head {
+    .project-head {
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
       gap: .25rem 1.25rem;
     }
-    .project h3, .education-head h3 { margin: 0; font-size: 1.17rem; }
+    .project h3 { margin: 0; font-size: 1.17rem; }
     .period { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
     .role { margin: .3rem 0 .65rem; color: var(--accent); font-size: .92rem; font-weight: 650; }
     .project ul { margin: 0 0 .85rem; padding-left: 1.15rem; }
     .project li + li { margin-top: .3rem; }
     .award { margin: 0; padding: .45rem .85rem; border-left: 3px solid var(--accent); background: var(--tint); font-size: .91rem; }
     .award strong { margin-right: .45em; color: var(--heading); }
-    .education-head { margin-bottom: .25rem; }
-    .details { margin-bottom: .45rem; }
-    .details + .education-head { margin-top: .85rem; }
 
     .records { margin: 0; }
     .records div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: .4rem 1rem; padding: .35rem 0; }
@@ -92,10 +89,13 @@
 <body>
   <header class="page intro">
     <h1>王杰 <span lang="en">Wang Jie</span></h1>
-    <p class="focus">嵌入式 Linux 影像驱动 · 图像采集与端侧部署</p>
-    <p class="summary">我在华中科技大学攻读电子信息工程硕士，做过 Rockchip 双摄驱动与应用开发、STM32 磁信号采集，以及 RK3588 虹膜识别端侧部署。</p>
+    <p class="focus">MCU·FreeRTOS·Linux app&amp;driver</p>
+    <ul id="education" class="education" role="list" aria-label="教育经历">
+      <li><strong>华中科技大学</strong> <span aria-hidden="true">|</span> 电子信息工程 <span aria-hidden="true">|</span> 硕士 <span class="period"><time datetime="2025-09">2025.09</time> 至今</span></li>
+      <li><strong>武汉理工大学</strong> <span aria-hidden="true">|</span> 电子信息工程 <span aria-hidden="true">|</span> 本科 <span class="period"><time datetime="2021-09">2021.09</time> – <time datetime="2025-06">2025.06</time></span></li>
+    </ul>
     <nav aria-label="首页目录">
-      <a href="#recent-projects">近期项目</a>
+      <a href="#recent-projects">硕士项目</a>
       <a href="#education">教育经历</a>
       <a href="#undergraduate-projects">本科项目</a>
       <a href="#awards">其他荣誉</a>
@@ -105,7 +105,7 @@
 
   <main class="page">
     <section id="recent-projects" aria-labelledby="recent-projects-heading">
-      <h2 id="recent-projects-heading">近期项目</h2>
+      <h2 id="recent-projects-heading">硕士项目</h2>
 
       <article class="project">
         <div class="project-head">
@@ -142,21 +142,6 @@
           <li>在两轮固定 1,000 张静态眼图的测试中，从输入到识别结果平均耗时 377.6 毫秒/张。每轮正确识别 792/800 张已注册样本，误接受 3/200 张未注册样本。</li>
         </ul>
       </article>
-    </section>
-
-    <section id="education" aria-labelledby="education-heading">
-      <h2 id="education-heading">教育经历</h2>
-      <div class="education-head">
-        <h3>华中科技大学</h3>
-        <span class="period"><time datetime="2025-09">2025.09</time> 至今</span>
-      </div>
-      <p class="details">电子信息工程 · 硕士</p>
-      <div class="education-head">
-        <h3>武汉理工大学</h3>
-        <span class="period"><time datetime="2021-09">2021.09</time> – <time datetime="2025-06">2025.06</time></span>
-      </div>
-      <p class="details">电子信息工程 · 本科</p>
-      <p class="details">相关课程包括 C 语言程序设计、电路原理、单片机及嵌入式系统、数字电子技术。</p>
     </section>
 
     <section id="undergraduate-projects" aria-labelledby="projects-heading">
@@ -217,11 +202,11 @@
     <section id="skills" aria-labelledby="skills-heading">
       <h2 id="skills-heading">技术栈</h2>
       <dl class="records">
-        <div><dt>影像驱动与联调</dt><dd>Rockchip BSP、Linux 设备树、I²C、V4L2 subdev、MIPI CSI-2、ISP / RKAIQ</dd></div>
-        <div><dt>嵌入式开发</dt><dd>ARM 交叉编译、Make / CMake、RKADK、LVGL / Qt、STM32 HAL、SPI / DMA、USB CDC</dd></div>
-        <div><dt>编程语言</dt><dd>C / C++、Verilog、Python</dd></div>
-        <div><dt>开发平台</dt><dd>FPGA、STM32、OpenMV、K210</dd></div>
-        <div><dt>开发工具</dt><dd>Vivado、Keil、嘉立创 EDA、Multisim、SolidWorks</dd></div>
+        <div><dt>MCU 固件开发</dt><dd>基于 STM32 HAL 实现中断触发采样和 SPI DMA 读数，经环形缓冲与 USB CDC 批量传输。用状态机协调步进运动、采集时序与异常停机。</dd></div>
+        <div><dt>Linux 驱动开发</dt><dd>在 Rockchip BSP 上通过设备树配置传感器供电、时钟和媒体端点，联调 I²C 摄像头与 V4L2 子设备，验证从 MIPI CSI-2 经 CIF 到 ISP 的取流链路。</dd></div>
+        <div><dt>Linux 应用开发</dt><dd>用 C/C++、RKADK 和 LVGL 实现双摄预览、点选对焦及切换失败回退。用 Qt 实现实时波形、采样数据整理和结果导出。</dd></div>
+        <div><dt>端侧推理部署</dt><dd>在 RK3588 NPU 上部署 INT8 分割模型，将分割结果接入特征编码和匹配流程，并验证端到端延迟和识别结果。</dd></div>
+        <div><dt>FPGA 图像处理</dt><dd>用 Verilog 实现摄像头采集、SDRAM 帧缓存和 HDMI 输出，完成颜色空间转换、边缘检测及物块定位。</dd></div>
       </dl>
     </section>
   </main>
