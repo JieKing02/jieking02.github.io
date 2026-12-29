@@ -89,7 +89,7 @@
 <body>
   <header class="page intro">
     <h1>王杰 <span lang="en">Wang Jie</span></h1>
-    <p class="focus">MCU·FreeRTOS·Linux app&amp;driver</p>
+    <p class="focus" lang="en">MCU Firmware (FreeRTOS) · Embedded Linux Apps &amp; Drivers</p>
     <ul id="education" class="education" role="list" aria-label="教育经历">
       <li><strong>华中科技大学</strong> <span aria-hidden="true">|</span> 电子信息工程 <span aria-hidden="true">|</span> 硕士 <span class="period"><time datetime="2025-09">2025.09</time> 至今</span></li>
       <li><strong>武汉理工大学</strong> <span aria-hidden="true">|</span> 电子信息工程 <span aria-hidden="true">|</span> 本科 <span class="period"><time datetime="2021-09">2021.09</time> – <time datetime="2025-06">2025.06</time></span></li>
@@ -109,14 +109,11 @@
 
       <article class="project">
         <div class="project-head">
-          <h3>D31C 手持证件查验终端</h3>
+          <h3>手持证件查验终端</h3>
         </div>
-        <p class="role">驱动与应用开发</p>
         <ul>
-          <li>在 RV1126B / Linux 6.1 上适配 IMX378 广角和 IMX335 微距传感器，配置供电、时钟与 MIPI CSI-2 端点。联调 I²C 和 V4L2 子设备，将两路画面分别经 DPHY0 / DPHY3 和 CIF 接入 ISP 虚拟通道 0 / 1。</li>
-          <li>实现广角预览点选对焦和对焦框。按 VPSS 裁剪范围将 LVGL 触点映射为 RKAIQ AF 窗口，联动 DW9714 VCM 调焦，退出预览时恢复全幅对焦窗口。</li>
-          <li>切换摄像头时释放原通道的录像、拍照和预览资源，再为目标通道重建预览、恢复裁剪和微距 IQ 参数。初始化失败时清理新通道，清理成功后尝试恢复原通道。</li>
-          <li>在微距泛白光预览时，用 RKADK 预览亮度网格判断画面动静，并在后台切换 ISP IQ 参数。旧版 IQ 缺少静止场景时沿用动态参数。</li>
+          <li>支持广角与微距取景，可切换查看整张证件和局部细节。</li>
+          <li>支持点选对焦、拍照与录像。</li>
         </ul>
       </article>
 
@@ -124,22 +121,19 @@
         <div class="project-head">
           <h3>钞票剩磁采集与成像</h3>
         </div>
-        <p class="role">STM32 采集固件与 Qt 成像</p>
         <ul>
-          <li>参与 STM32H743 采集与成像开发。由 DRDY 中断触发 SPI2 DMA 读取 ADS131M02，解析有符号 24 位样点、校验 ADC 帧 CRC，经环形缓冲和 USB CDC 批量传输。</li>
-          <li>用滚筒每圈的光电上升沿定位行起点，采完票面点后补采同圈 500 个背景点。状态机控制 Y 轴逐行移动，待运动稳定后接收下一次触发，支持手动结束、心跳超时和采集异常停机。</li>
-          <li>在 Qt 上位机按扫描编号和行内索引拼接磁图，逐行扣除背景并保留信号极性。分别保存原始 ADC 码、换算电压和校正结果，标记缺失样点与未完成扫描，支持实时波形和 CSV、JSON、PNG 导出。</li>
+          <li>自动扫描票面磁信号，实时显示波形并生成二维剩磁图。</li>
+          <li>支持采集异常停机与扫描结果导出。</li>
         </ul>
       </article>
 
       <article class="project">
         <div class="project-head">
-          <h3>RK3588 虹膜识别端侧部署</h3>
+          <h3>端侧虹膜识别</h3>
         </div>
-        <p class="role">端侧推理与匹配</p>
         <ul>
-          <li>在 RK3588 / Ubuntu 上用单核 NPU 运行 Open-IRIS INT8 分割模型（512 × 384）。通过内存传递掩膜，将分割边界映射回原图，在 Qt/C++ 客户端完成虹膜归一化、LHN6 Gabor 特征编码、图库匹配和判决。</li>
-          <li>在两轮固定 1,000 张静态眼图的测试中，从输入到识别结果平均耗时 377.6 毫秒/张。每轮正确识别 792/800 张已注册样本，误接受 3/200 张未注册样本。</li>
+          <li>支持导入眼部图像，在本地与已登记的虹膜图库比对。</li>
+          <li>显示匹配身份或未匹配结果。</li>
         </ul>
       </article>
     </section>
@@ -202,11 +196,13 @@
     <section id="skills" aria-labelledby="skills-heading">
       <h2 id="skills-heading">技术栈</h2>
       <dl class="records">
-        <div><dt>MCU 固件开发</dt><dd>基于 STM32 HAL 实现中断触发采样和 SPI DMA 读数，经环形缓冲与 USB CDC 批量传输。用状态机协调步进运动、采集时序与异常停机。</dd></div>
-        <div><dt>Linux 驱动开发</dt><dd>在 Rockchip BSP 上通过设备树配置传感器供电、时钟和媒体端点，联调 I²C 摄像头与 V4L2 子设备，验证从 MIPI CSI-2 经 CIF 到 ISP 的取流链路。</dd></div>
-        <div><dt>Linux 应用开发</dt><dd>用 C/C++、RKADK 和 LVGL 实现双摄预览、点选对焦及切换失败回退。用 Qt 实现实时波形、采样数据整理和结果导出。</dd></div>
-        <div><dt>端侧推理部署</dt><dd>在 RK3588 NPU 上部署 INT8 分割模型，将分割结果接入特征编码和匹配流程，并验证端到端延迟和识别结果。</dd></div>
-        <div><dt>FPGA 图像处理</dt><dd>用 Verilog 实现摄像头采集、SDRAM 帧缓存和 HDMI 输出，完成颜色空间转换、边缘检测及物块定位。</dd></div>
+        <div><dt>编程语言</dt><dd>C、C++、Python</dd></div>
+        <div><dt>MCU 与 RTOS</dt><dd>STM32、STM32 HAL、FreeRTOS</dd></div>
+        <div><dt>嵌入式 Linux</dt><dd>Rockchip BSP、Linux Device Tree、V4L2</dd></div>
+        <div><dt>应用框架</dt><dd>Qt、LVGL</dd></div>
+        <div><dt>外设接口</dt><dd>I²C、SPI、USB CDC</dd></div>
+        <div><dt>构建与版本管理</dt><dd>ARM 交叉编译、Make、CMake、Git</dd></div>
+        <div><dt>FPGA 开发</dt><dd>Verilog、Vivado</dd></div>
       </dl>
     </section>
   </main>
