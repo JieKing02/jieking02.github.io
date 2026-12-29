@@ -3,206 +3,214 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="王杰，华中科技大学电子信息工程硕士生。主页展示 MCU 固件、嵌入式 Linux 驱动与应用开发项目。">
+  <meta name="description" content="王杰，华中科技大学电子信息工程硕士生。项目方向包括 MCU 固件和嵌入式 Linux 应用与驱动开发。">
   <title>王杰 · 个人主页</title>
   <style>
     :root {
       color-scheme: light;
-      --ink: #202c38;
-      --heading: #182b3e;
-      --muted: #455768;
-      --accent: #1b5176;
-      --line: #d7e0e6;
+      --ink: #162c42;
+      --muted: #475e74;
+      --accent: #20567d;
+      --line: #d5e2ec;
       --paper: #fff;
-      --tint: #eef4f7;
+      --tint: #edf6fc;
+      --page: #f5f8fb;
+      font: 16px/1.65 Inter, system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-padding-top: 1rem; }
-    body {
-      margin: 0;
-      border-top: 5px solid var(--accent);
-      color: var(--ink);
+    body { margin: 0; color: var(--ink); background: var(--page); }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:focus-visible, video:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.25; }
+    .page { width: min(68rem, calc(100% - 3rem)); margin-inline: auto; }
+    .topbar { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .navigation { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding-block: .7rem; }
+    .navigation a { display: inline-block; padding: .35rem .5rem; text-decoration: none; border-radius: .45rem; }
+    .navigation a:hover { background: var(--tint); }
+    .site-name { font-weight: 750; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: .2rem .6rem; font-size: .9rem; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+      align-items: center;
+      gap: clamp(1.5rem, 4vw, 3rem);
+      padding: clamp(1.4rem, 5vw, 4rem);
+      margin-block: clamp(1rem, 4vw, 2.5rem) 2.75rem;
+      border: 1px solid var(--line);
+      border-radius: 1.5rem;
+      background: radial-gradient(ellipse at top right, #d6ebfa, transparent 65%), linear-gradient(135deg, var(--paper), var(--tint));
+    }
+    h1 { font-size: clamp(2.75rem, 7vw, 4.5rem); letter-spacing: -.055em; }
+    h1 span { display: block; margin-top: .2rem; color: var(--accent); font-size: .45em; font-weight: 600; letter-spacing: -.025em; }
+    .focus { margin-block: 1rem 1.3rem; color: var(--muted); }
+    .hero-links { display: flex; flex-wrap: wrap; gap: .65rem; }
+    .button { display: inline-flex; align-items: center; min-height: 2.6rem; padding: .35rem .85rem; background: var(--paper); border: 1px solid var(--line); border-radius: .65rem; text-decoration: none; font-size: .9rem; font-weight: 650; }
+    .button:hover { border-color: var(--accent); }
+    .primary { color: #fff; background: var(--accent); border-color: var(--accent); }
+    .primary:hover { background: #173e5a; }
+    .education { padding: 1.1rem 1.25rem; border: 1px solid var(--line); background: var(--paper); border-radius: 1rem; }
+    .education h2 { font-size: 1rem; }
+    .education ul { list-style: none; margin: .6rem 0 0; padding: 0; }
+    .education li + li { margin-top: .6rem; padding-top: .6rem; border-top: 1px solid var(--line); }
+    .education span { display: block; color: var(--muted); font-size: .85rem; }
+
+    .projects { margin-block: 2.15rem; }
+    .section-heading { margin-bottom: .9rem; font-size: clamp(1.4rem, 3vw, 1.8rem); }
+    .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+    .project, .panel {
       background: var(--paper);
-      font: 16px/1.75 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      padding: 1.15rem;
     }
-
-    .page { width: min(900px, calc(100% - 3rem)); margin: 0 auto; }
-    .intro { padding: clamp(2.5rem, 7vw, 4.5rem) 0 1.5rem; }
-    h1, h2, h3, p { margin-top: 0; }
-    h1, h2, h3 { color: var(--heading); line-height: 1.35; }
-    h1 {
-      margin-bottom: .65rem;
-      font: 700 clamp(2.5rem, 8vw, 4rem)/1.1 "Noto Serif SC", "Songti SC", SimSun, serif;
-    }
-    h1 span {
-      display: inline-block;
-      margin-left: .35em;
-      color: var(--muted);
-      font-size: .46em;
-      font-weight: 400;
-    }
-    .focus { margin-bottom: .65rem; color: var(--accent); font-weight: 650; }
-    .education { margin: 0 0 1.4rem; padding: 0; list-style: none; font-size: .95rem; }
-    nav { display: flex; flex-wrap: wrap; gap: .4rem 1.45rem; }
-    nav a { color: var(--accent); font-size: .925rem; text-underline-offset: .2em; }
-    nav a:hover { text-decoration-thickness: 2px; }
-    nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-    main { padding-bottom: 3rem; }
-    section { margin-top: 1.6rem; }
-    h2 {
-      margin-bottom: .85rem;
-      padding-bottom: .65rem;
-      border-bottom: 1px solid var(--line);
-      font-size: 1.45rem;
-    }
-
-    .project { padding: 1.15rem 0 1.3rem; }
-    .project + .project { border-top: 1px solid var(--line); }
-    .project-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: .25rem 1.25rem;
-    }
-    .project h3 { margin: 0; font-size: 1.17rem; }
-    .period { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
-    .role { margin: .3rem 0 .65rem; color: var(--accent); font-size: .92rem; font-weight: 650; }
-    .project ul { margin: 0 0 .85rem; padding-left: 1.15rem; }
-    .project li + li { margin-top: .3rem; }
-    .award { margin: 0; padding: .45rem .85rem; border-left: 3px solid var(--accent); background: var(--tint); font-size: .91rem; }
-    .award strong { margin-right: .45em; color: var(--heading); }
-
-    .records { margin: 0; }
-    .records div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: .4rem 1rem; padding: .35rem 0; }
-    .records dt { color: var(--muted); font-size: .9rem; }
+    .project:target { border-color: var(--accent); }
+    .project h3 { font-size: 1.05rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; margin: .75rem 0 0; padding: 0; }
+    .tags li { padding: .17rem .5rem; border-radius: .45rem; background: var(--tint); color: var(--accent); font-size: .83rem; overflow-wrap: anywhere; }
+    .award { margin-top: .75rem; color: var(--muted); font-size: .85rem; }
+    .award strong { color: var(--ink); }
+    .project-video { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: .9rem; border-radius: .6rem; background: var(--ink); }
+    .details { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: .9rem; margin-block: 2.15rem; }
+    .records { margin: 0; font-size: .9rem; }
+    .records div { display: grid; grid-template-columns: minmax(5rem, .4fr) minmax(0, 1fr); gap: .3rem .8rem; padding-block: .4rem; }
+    .records dt { color: var(--muted); }
     .records dd { margin: 0; }
+    .records div + div { border-top: 1px solid var(--line); }
+    .contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem 1.5rem; margin-bottom: 2.5rem; padding: 1.15rem; border-radius: 1rem; background: var(--tint); }
+    .contact h2 { margin-bottom: .3rem; font-size: 1.15rem; }
+    .contact p { color: var(--muted); }
+    .contact a { overflow-wrap: anywhere; }
 
+    @media (max-width: 760px) {
+      .hero, .details { grid-template-columns: 1fr; }
+      .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 500px) {
-      .page { width: calc(100% - 2rem); }
-      .records div { grid-template-columns: minmax(0, 1fr); gap: 0; }
-      .records div + div { margin-top: .35rem; }
+      .page { width: calc(100% - 1.5rem); }
+      .nav-links { gap: .15rem; }
+      .project-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <header class="page intro">
-    <h1>王杰 <span lang="en">Wang Jie</span></h1>
-    <p class="focus" lang="en">MCU Firmware (FreeRTOS) · Embedded Linux Apps &amp; Drivers</p>
-    <ul id="education" class="education" role="list" aria-label="教育经历">
-      <li><strong>华中科技大学</strong> <span aria-hidden="true">|</span> 电子信息工程 <span aria-hidden="true">|</span> 硕士 <span class="period"><time datetime="2025-09">2025.09</time> 至今</span></li>
-      <li><strong>武汉理工大学</strong> <span aria-hidden="true">|</span> 电子信息工程 <span aria-hidden="true">|</span> 本科 <span class="period"><time datetime="2021-09">2021.09</time> – <time datetime="2025-06">2025.06</time></span></li>
-    </ul>
-    <nav aria-label="首页目录">
-      <a href="#recent-projects">硕士项目</a>
-      <a href="#education">教育经历</a>
-      <a href="#undergraduate-projects">本科项目</a>
-      <a href="#awards">其他荣誉</a>
-      <a href="#skills">技术栈</a>
+  <header class="topbar">
+    <nav class="page navigation" aria-label="主页导航">
+      <a class="site-name" href="#top">王杰</a>
+      <div class="nav-links">
+        <a href="#recent-projects">项目</a>
+        <a href="#education">教育经历</a>
+        <a href="#skills">技术栈</a>
+        <a href="#contact">联系</a>
+      </div>
     </nav>
   </header>
 
-  <main class="page">
-    <section id="recent-projects" aria-labelledby="recent-projects-heading">
-      <h2 id="recent-projects-heading">硕士项目</h2>
+  <main class="page" id="top">
+    <section class="hero" aria-labelledby="name">
+      <div>
+        <h1 id="name">王杰 <span lang="en">Wang Jie</span></h1>
+        <p class="focus" lang="en">MCU Firmware · Embedded Linux Apps &amp; Drivers</p>
+        <div class="hero-links">
+          <a class="button primary" href="mailto:gmailwangjie@gmail.com">邮件联系</a>
+          <a class="button" href="https://wangjie02.cn/blog">技术博客</a>
+        </div>
+      </div>
+      <section class="education" id="education" aria-labelledby="education-heading">
+        <h2 id="education-heading">教育经历</h2>
+        <ul role="list">
+          <li>
+            <strong>华中科技大学</strong>
+            <span>电子信息工程 · 硕士</span>
+            <span><time datetime="2025-09">2025.09</time> 至今</span>
+          </li>
+          <li>
+            <strong>武汉理工大学</strong>
+            <span>电子信息工程 · 本科</span>
+            <span><time datetime="2021-09">2021.09</time> – <time datetime="2025-06">2025.06</time></span>
+          </li>
+        </ul>
+      </section>
+    </section>
 
-      <article id="d31c" class="project">
-        <div class="project-head">
+    <section class="projects" id="recent-projects" aria-labelledby="recent-projects-heading">
+      <h2 class="section-heading" id="recent-projects-heading">硕士项目</h2>
+      <div class="project-grid">
+        <article id="d31c" class="project">
           <h3>D31C 手持证件查验终端</h3>
-        </div>
-        <ul>
-          <li>可在广角和微距取景间切换。广角支持点选对焦，微距可配合屏幕放大和多种照明查看微缩文字、细线印刷等细节。</li>
-          <li>支持读取兼容的非接触卡片，并在设备上显示读取结果。</li>
-          <li>支持拍照和录像，可在本机相册浏览照片、回放视频，并在内置存储与 SD 卡之间切换。</li>
-          <li>可通过 USB 向电脑导出照片和视频，或输出实时查验画面。</li>
-          <li>可通过触屏调整亮度、语言和休眠时间，查看电量与充电状态。</li>
-        </ul>
-      </article>
-
-      <article class="project">
-        <div class="project-head">
+          <ul class="tags" aria-label="项目技术栈" role="list">
+            <li>摄像头</li><li>非接触读卡</li><li>USB</li><li>SD 卡</li>
+          </ul>
+          <!-- 项目视频可按需放在对应卡片内，并将地址换为实际的 MP4。
+          <video class="project-video" controls playsinline preload="none"
+            src="videos/d31c-demo.mp4" aria-label="D31C 项目演示视频"></video>
+          -->
+        </article>
+        <article class="project">
           <h3>钞票剩磁采集与成像</h3>
-        </div>
-        <ul>
-          <li>待记录。</li>
-        </ul>
-      </article>
-
-      <article class="project">
-        <div class="project-head">
+        </article>
+        <article class="project">
           <h3>端侧虹膜识别</h3>
-        </div>
-        <ul>
-          <li>待记录。</li>
-        </ul>
-      </article>
+        </article>
+      </div>
     </section>
 
-    <section id="undergraduate-projects" aria-labelledby="projects-heading">
-      <h2 id="projects-heading">本科项目</h2>
-
-      <article class="project">
-        <div class="project-head">
+    <section class="projects" id="undergraduate-projects" aria-labelledby="projects-heading">
+      <h2 class="section-heading" id="projects-heading">本科项目</h2>
+      <div class="project-grid">
+        <article class="project">
           <h3>自动生化分析仪</h3>
-          <span class="period"><time datetime="2023-11">2023.11</time> – <time datetime="2024-08">2024.08</time></span>
-        </div>
-        <p class="role">项目主要负责人</p>
-        <ul>
-          <li>编写步进电机机械臂、蠕动泵和传感器的驱动，设计检测与清洗流程。</li>
-          <li>读取试纸和比色卡的 RGB 值，计算溶液浓度。</li>
-          <li>搭建供电、稳压与驱动电路，制作单片机主板，并为简化 SCARA 机械臂、试管盘和清洗池建模。</li>
-        </ul>
-        <p class="award"><strong>全国一等奖</strong> 全国大学生嵌入式芯片与系统设计竞赛</p>
-      </article>
-
-      <article class="project">
-        <div class="project-head">
+          <ul class="tags" aria-label="项目技术栈" role="list">
+            <li>MCU</li><li>步进电机</li><li>蠕动泵</li><li>RGB 比色</li><li>SCARA</li>
+          </ul>
+          <p class="award"><strong>全国一等奖</strong> · 全国大学生嵌入式芯片与系统设计竞赛</p>
+        </article>
+        <article class="project">
           <h3>自动分拣机器人</h3>
-          <span class="period"><time datetime="2023-08">2023.08</time> – <time datetime="2023-10">2023.10</time></span>
-        </div>
-        <p class="role">项目负责人</p>
-        <ul>
-          <li>实现麦克纳姆轮底盘的运动解算，编写电流环、速度环、位置环和角度环的闭环控制。</li>
-          <li>完成机械臂驱动和逆运动学解算，为机械臂及机器人连接件建模。</li>
-          <li>实现机器人运动过程中的物块颜色、形状和二维码识别。</li>
-        </ul>
-        <p class="award"><strong>全国一等奖</strong> 中国机器人大赛暨 RoboCup 机器人世界杯中国赛</p>
-      </article>
-
-      <article class="project">
-        <div class="project-head">
+          <ul class="tags" aria-label="项目技术栈" role="list">
+            <li>麦克纳姆轮</li><li>闭环控制</li><li>机械臂逆运动学</li><li>机器视觉</li>
+          </ul>
+          <p class="award"><strong>全国一等奖</strong> · 中国机器人大赛暨 RoboCup 机器人世界杯中国赛</p>
+        </article>
+        <article class="project">
           <h3>医疗物资搬运与分拣系统</h3>
-          <span class="period"><time datetime="2023-11">2023.11</time> – <time datetime="2024-08">2024.08</time></span>
-        </div>
-        <p class="role">负责图像处理，并制作主板</p>
-        <ul>
-          <li>在 FPGA 上实现 OV5640 摄像头驱动，编写 FIFO、SDRAM 和 HDMI 模块。</li>
-          <li>实现 RGB 到 HSV 的转换、Sobel 边缘检测，以及物块颜色和坐标识别。</li>
-          <li>负责制作运动控制主板，以及带 SDRAM 的图像处理主板。</li>
-        </ul>
-        <p class="award"><strong>全国二等奖</strong> 全国大学生集成电路创新创业大赛</p>
-      </article>
+          <ul class="tags" aria-label="项目技术栈" role="list">
+            <li>FPGA</li><li>OV5640</li><li>SDRAM</li><li>HDMI</li><li>HSV / Sobel</li>
+          </ul>
+          <p class="award"><strong>全国二等奖</strong> · 全国大学生集成电路创新创业大赛</p>
+        </article>
+      </div>
     </section>
 
-    <section id="awards" aria-labelledby="awards-heading">
-      <h2 id="awards-heading">其他荣誉</h2>
-      <dl class="records">
-        <div><dt><time datetime="2024">2024</time></dt><dd>全国大学生电子设计竞赛湖北赛区二等奖</dd></div>
-        <div><dt><time datetime="2023">2023</time></dt><dd>全国大学生电子设计竞赛湖北赛区三等奖</dd></div>
-      </dl>
-    </section>
+    <div class="details">
+      <section id="skills" class="panel" aria-labelledby="skills-heading">
+        <h2 class="section-heading" id="skills-heading">技术栈</h2>
+        <dl class="records">
+          <div><dt>编程语言</dt><dd>C、C++、Python</dd></div>
+          <div><dt>MCU 与 RTOS</dt><dd>STM32、STM32 HAL、FreeRTOS</dd></div>
+          <div><dt>嵌入式 Linux</dt><dd>Rockchip BSP、Linux Device Tree、V4L2</dd></div>
+          <div><dt>应用框架</dt><dd>Qt、LVGL</dd></div>
+          <div><dt>外设与接口</dt><dd>GPIO、UART、I²C、SPI、CAN、USB CDC、PWM、ADC</dd></div>
+          <div><dt>构建与版本管理</dt><dd>ARM 交叉编译、Make、CMake、Git</dd></div>
+        </dl>
+      </section>
+      <section id="awards" class="panel" aria-labelledby="awards-heading">
+        <h2 class="section-heading" id="awards-heading">其他荣誉</h2>
+        <dl class="records">
+          <div><dt><time datetime="2024">2024</time></dt><dd>全国大学生电子设计竞赛湖北赛区二等奖</dd></div>
+          <div><dt><time datetime="2023">2023</time></dt><dd>全国大学生电子设计竞赛湖北赛区三等奖</dd></div>
+        </dl>
+      </section>
+    </div>
 
-    <section id="skills" aria-labelledby="skills-heading">
-      <h2 id="skills-heading">技术栈</h2>
-      <dl class="records">
-        <div><dt>编程语言</dt><dd>C、C++、Python</dd></div>
-        <div><dt>MCU 与 RTOS</dt><dd>STM32、STM32 HAL、FreeRTOS</dd></div>
-        <div><dt>嵌入式 Linux</dt><dd>Rockchip BSP、Linux Device Tree、V4L2</dd></div>
-        <div><dt>应用框架</dt><dd>Qt、LVGL</dd></div>
-        <div><dt>外设与接口</dt><dd>GPIO、UART、I²C、SPI、CAN、USB CDC、PWM、ADC</dd></div>
-        <div><dt>构建与版本管理</dt><dd>ARM 交叉编译、Make、CMake、Git</dd></div>
-      </dl>
+    <section class="contact" id="contact" aria-labelledby="contact-heading">
+      <div>
+        <h2 id="contact-heading">联系</h2>
+        <p>如果你对某个项目感兴趣，欢迎发邮件交流。</p>
+      </div>
+      <a href="mailto:gmailwangjie@gmail.com">gmailwangjie@gmail.com</a>
     </section>
   </main>
 </body>
