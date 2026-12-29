@@ -81,8 +81,11 @@
     .contact p { color: var(--muted); }
     .contact a { overflow-wrap: anywhere; }
 
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+    }
     @media (max-width: 760px) {
-      .hero, .details { grid-template-columns: 1fr; }
+      .details { grid-template-columns: 1fr; }
       .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 500px) {
