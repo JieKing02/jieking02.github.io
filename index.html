@@ -45,16 +45,15 @@
     }
     h1 { font-size: clamp(2.75rem, 7vw, 4.5rem); letter-spacing: -.055em; }
     h1 span { display: block; margin-top: .2rem; color: var(--accent); font-size: .45em; font-weight: 600; letter-spacing: -.025em; }
-    .focus { margin-block: 1rem 1.3rem; color: var(--muted); }
-    .hero-links { display: flex; flex-wrap: wrap; gap: .65rem; }
+    .focus { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-top: 1rem; color: var(--muted); }
     .button { display: inline-flex; align-items: center; min-height: 2.6rem; padding: .35rem .85rem; background: var(--paper); border: 1px solid var(--line); border-radius: .65rem; text-decoration: none; font-size: .9rem; font-weight: 650; }
     .button:hover { border-color: var(--accent); }
-    .primary { color: #fff; background: var(--accent); border-color: var(--accent); }
-    .primary:hover { background: #173e5a; }
     .education { padding: 1.1rem 1.25rem; border: 1px solid var(--line); background: var(--paper); border-radius: 1rem; }
     .education h2 { font-size: 1rem; }
     .education ul { list-style: none; margin: .6rem 0 0; padding: 0; }
     .education li + li { margin-top: .6rem; padding-top: .6rem; border-top: 1px solid var(--line); }
+    .education-line { display: flex; align-items: baseline; justify-content: space-between; gap: .3rem .65rem; }
+    .education-line .education-date { font-size: clamp(.72rem, 2.6vw, .85rem); white-space: nowrap; }
     .education span { display: block; color: var(--muted); font-size: .85rem; }
 
     .projects { margin-block: 2.15rem; }
@@ -68,8 +67,6 @@
     }
     .project:target { border-color: var(--accent); }
     .project h3 { font-size: 1.05rem; }
-    .tags { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; margin: .75rem 0 0; padding: 0; }
-    .tags li { padding: .17rem .5rem; border-radius: .45rem; background: var(--tint); color: var(--accent); font-size: .83rem; overflow-wrap: anywhere; }
     .award { margin-top: .75rem; color: var(--muted); font-size: .85rem; }
     .award strong { color: var(--ink); }
     .project-video { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: .9rem; border-radius: .6rem; background: var(--ink); }
@@ -112,24 +109,27 @@
     <section class="hero" aria-labelledby="name">
       <div>
         <h1 id="name">王杰 <span lang="en">Wang Jie</span></h1>
-        <p class="focus" lang="en">MCU Firmware · Embedded Linux Apps &amp; Drivers</p>
-        <div class="hero-links">
-          <a class="button primary" href="mailto:gmailwangjie@gmail.com">邮件联系</a>
+        <p class="focus">
           <a class="button" href="https://wangjie02.cn/blog">技术博客</a>
-        </div>
+          <span lang="en">MCU Firmware · Embedded Linux Apps &amp; Drivers</span>
+        </p>
       </div>
       <section class="education" id="education" aria-labelledby="education-heading">
         <h2 id="education-heading">教育经历</h2>
         <ul role="list">
           <li>
-            <strong>华中科技大学</strong>
+            <div class="education-line">
+              <strong>华中科技大学</strong>
+              <span class="education-date"><time datetime="2025-09">2025.09</time> 至今</span>
+            </div>
             <span>电子信息工程 · 硕士</span>
-            <span><time datetime="2025-09">2025.09</time> 至今</span>
           </li>
           <li>
-            <strong>武汉理工大学</strong>
+            <div class="education-line">
+              <strong>武汉理工大学</strong>
+              <span class="education-date"><time datetime="2021-09">2021.09</time> – <time datetime="2025-06">2025.06</time></span>
+            </div>
             <span>电子信息工程 · 本科</span>
-            <span><time datetime="2021-09">2021.09</time> – <time datetime="2025-06">2025.06</time></span>
           </li>
         </ul>
       </section>
@@ -140,9 +140,6 @@
       <div class="project-grid">
         <article id="d31c" class="project">
           <h3>D31C 手持证件查验终端</h3>
-          <ul class="tags" aria-label="项目技术栈" role="list">
-            <li>摄像头</li><li>非接触读卡</li><li>USB</li><li>SD 卡</li>
-          </ul>
           <!-- 项目视频可按需放在对应卡片内，并将地址换为实际的 MP4。
           <video class="project-video" controls playsinline preload="none"
             src="videos/d31c-demo.mp4" aria-label="D31C 项目演示视频"></video>
@@ -162,23 +159,14 @@
       <div class="project-grid">
         <article class="project">
           <h3>自动生化分析仪</h3>
-          <ul class="tags" aria-label="项目技术栈" role="list">
-            <li>MCU</li><li>步进电机</li><li>蠕动泵</li><li>RGB 比色</li><li>SCARA</li>
-          </ul>
           <p class="award"><strong>全国一等奖</strong> · 全国大学生嵌入式芯片与系统设计竞赛</p>
         </article>
         <article class="project">
           <h3>自动分拣机器人</h3>
-          <ul class="tags" aria-label="项目技术栈" role="list">
-            <li>麦克纳姆轮</li><li>闭环控制</li><li>机械臂逆运动学</li><li>机器视觉</li>
-          </ul>
           <p class="award"><strong>全国一等奖</strong> · 中国机器人大赛暨 RoboCup 机器人世界杯中国赛</p>
         </article>
         <article class="project">
           <h3>医疗物资搬运与分拣系统</h3>
-          <ul class="tags" aria-label="项目技术栈" role="list">
-            <li>FPGA</li><li>OV5640</li><li>SDRAM</li><li>HDMI</li><li>HSV / Sobel</li>
-          </ul>
           <p class="award"><strong>全国二等奖</strong> · 全国大学生集成电路创新创业大赛</p>
         </article>
       </div>
